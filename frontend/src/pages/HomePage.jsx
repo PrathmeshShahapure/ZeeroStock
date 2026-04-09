@@ -45,16 +45,16 @@ const HomePage = () => {
       </div> 
       <div className=' mt-10 space-x-2 '>
        {categories.map((category)=>(
-        <button key={category} className={`hover:cursor-pointer text-white px-4 py-2 rounded-lg 
+        <button key={category} className={`mt-2 hover:cursor-pointer text-white px-4 py-2 rounded-lg 
              ${category === selectedCategory ? 'bg-[#0A2540]' : 'bg-[#43C786]'}`}
               onClick={()=>setSelectedCategory(category)}>{category}
               </button>
        ))}
        <input type="number" name='minPrice' placeholder='Min Price' value={minPrice} onChange={(e)=>setMinPrice(e.target.value)}
-       className='w-[20%]  h-4 bg-[rgba(251,251,251,0.65)] shadow-[0px_0px_27px_0px_rgba(0,0,0,0.25)] rounded-2xl p-4'
+       className='w-[20%] min-w-[100px]  h-4 bg-[rgba(251,251,251,0.65)] shadow-[0px_0px_27px_0px_rgba(0,0,0,0.25)] rounded-2xl p-4'
        />
        <input type="number" name='maxPrice' placeholder='Max Price' value={maxPrice} onChange={(e)=>setMaxPrice(e.target.value)}
-       className='w-[20%] h-4 bg-[rgba(251,251,251,0.65)] shadow-[0px_0px_27px_0px_rgba(0,0,0,0.25)] rounded-2xl p-4'
+       className='w-[20%] min-w-[100px] mt-2 h-4 bg-[rgba(251,251,251,0.65)] shadow-[0px_0px_27px_0px_rgba(0,0,0,0.25)] rounded-2xl p-4'
        />
       </div>
 

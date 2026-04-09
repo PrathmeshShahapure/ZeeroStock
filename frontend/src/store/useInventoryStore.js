@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import axios from 'axios'
 
-const BaseUrl = 'http://localhost:3000'
+const BaseUrl =  import.meta.env.MODE === 'development' ? 'http://localhost:3000' : '';
+
 export const useInventoryStore = create((set)=>({
     inventory: [],
     isLoading: false,
