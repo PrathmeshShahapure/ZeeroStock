@@ -13,7 +13,7 @@ const HomePage = () => {
     const [search, setSearch] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
     const categories = ['All','Electronics', 'Fashion', 'Furniture', 'Sports'];
-   
+   console.log(products);
     const [minPrice, setMinPrice] = useState('');
     const [maxPrice, setMaxPrice] = useState('');
     useEffect(()=>{

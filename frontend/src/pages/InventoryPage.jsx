@@ -7,10 +7,11 @@ import { useEffect } from 'react'
 const ProductsPage = () => {
   const fetchInventory = useInventoryStore((state) => state.fetchInventory);
   useEffect(()=>{
+    console.log("fetching inventory called");
     fetchInventory();
-  },[fetchInventory]);
+  },[]);
   const inventory = useInventoryStore((state) => state.inventory);
-  console.log(inventory);
+console.log(inventory);
 
  
   return (
