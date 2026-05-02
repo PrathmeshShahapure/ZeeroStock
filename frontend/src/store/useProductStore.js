@@ -3,25 +3,28 @@ import axios from 'axios'
 
 const BaseUrl =  import.meta.env.MODE === 'development' ? 'http://localhost:3000' : '';
 
+let lastparams = "";
 export const useProductStore = create((set)=>({
     products: [],
     isLoading: false,
     error: null,
     productById: [],
 
-    fetchProducts: async (params={ q: '', category: '', minPrice: '', maxPrice: '' }) =>{
-
+    fetchProducts: async (params={ }) =>{
+      
+      const currentParams = JSON.stringify(params);
+      if(currentParams === lastparams){
+        return;
+      }
+      lastparams = currentParams;
+  
         try {
             set({isLoading: true})
-            const response = await axios.get(`${BaseUrl}/api/inventory`, { params,  headers: {
-                "Cache-Control": "no-cache" 
-              }})            
-            set({ products: response.data })
+            const response = await axios.get(`${BaseUrl}/api/inventory`, {params})            
+            set({ products: response.data,error: null, isLoading: false })
+            console.log(response.data);
         } catch (error) {
-            set({ error: error.response?.data?.message || error.message ,isLoading: false })
-        }
-        finally {
-            set({ isLoading: false })
+            set({ error: error.response?.data?.message || error.message ,isLoading: false, products: [] })
         }
     },
     

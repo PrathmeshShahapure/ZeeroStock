@@ -5,24 +5,41 @@ const getAllProducts = async (req, res) => {
       const { q, category, minPrice, maxPrice } = req.query;
   
       // Edge case
-      const min = minPrice ? Number(minPrice) : undefined;
-      const max = maxPrice ? Number(maxPrice) : undefined;
+      const min =
+      minPrice !== undefined && minPrice !== ""
+        ? Number(minPrice)
+        : undefined;
+    
+    const max =
+      maxPrice !== undefined && maxPrice !== ""
+        ? Number(maxPrice)
+        : undefined;
+    console.log(min, max);
+        if (
+          (min !== undefined && isNaN(min)) ||
+          (max !== undefined && isNaN(max))
+        ) {
+          return res.status(400).json({
+            message: "Invalid price values"
+          });
+        }
 
-if (min !== undefined && max !== undefined && min > max) {
-  return res.status(400).json({
-    message: "Min price cannot be greater than max price"
-  });
-}
+        if (min != undefined && max != undefined && min > max) {
+          return res.status(400).json({
+            message: "Min price cannot be greater than max price"
+          });
+        }
   
       let result;
-  
-      if (q || category || minPrice || maxPrice) {
+    
+      const hasFilters =q ||category ||min !== undefined || max !== undefined;
+      if (hasFilters) {
         result = await sql`
           SELECT *
           FROM inventory
           WHERE 
-            (${q ? sql`LOWER(product_name) LIKE LOWER(${`%${q}%`})` : sql`TRUE`})
-            AND (${category ? sql`category = ${category}` : sql`TRUE`})
+            (${q && q.trim() !== "" ? sql`LOWER(product_name) LIKE LOWER(${`%${q}%`})` : sql`TRUE`})
+            AND (${category && category.trim() !== "" ? sql`category = ${category}` : sql`TRUE`})
             AND (${min !== undefined ? sql`price >= ${min}` : sql`TRUE`})
             AND (${max !== undefined ? sql`price <= ${max}` : sql`TRUE`})
           ORDER BY created_at DESC
@@ -34,7 +51,6 @@ if (min !== undefined && max !== undefined && min > max) {
           ORDER BY created_at DESC
         `;
       }
-      res.set("Cache-Control", "no-store");
       res.json(result);
     } catch (error) {
       console.error(error);

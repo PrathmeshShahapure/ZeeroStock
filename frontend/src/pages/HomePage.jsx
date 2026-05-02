@@ -26,7 +26,7 @@ const HomePage = () => {
               };
               
             fetchProducts(params);
-        }, 1000);
+        }, 500);
         return ()=>clearTimeout(setTimeoutId);
     },[fetchProducts, search, selectedCategory, minPrice, maxPrice])
   console.log(`selectedCategory: ${selectedCategory} and category: `)
