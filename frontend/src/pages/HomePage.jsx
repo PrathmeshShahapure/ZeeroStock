@@ -13,7 +13,7 @@ const HomePage = () => {
     const [search, setSearch] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
     const categories = ['All','Electronics', 'Fashion', 'Furniture', 'Sports'];
-   console.log(products);
+  
     const [minPrice, setMinPrice] = useState('');
     const [maxPrice, setMaxPrice] = useState('');
     useEffect(()=>{
@@ -24,12 +24,13 @@ const HomePage = () => {
                 minPrice: minPrice !== "" ? Number(minPrice) : undefined,
                 maxPrice: maxPrice !== "" ? Number(maxPrice) : undefined,
               };
-              
+              console.log("fetching products called");
+              console.log(`selectedCategory: ${selectedCategory}  `)
             fetchProducts(params);
         }, 500);
         return ()=>clearTimeout(setTimeoutId);
     },[fetchProducts, search, selectedCategory, minPrice, maxPrice])
-  console.log(`selectedCategory: ${selectedCategory} and category: `)
+ 
   return (
     <div className="mt-[58px] sm:mt-[60px] md:mt-13
        mx-auto max-w-[412px] sm:max-w-[640px] md:max-w-[768px]
