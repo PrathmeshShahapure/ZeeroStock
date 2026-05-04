@@ -64,7 +64,7 @@ export const getAllInventory = async (req, res) => {
         FROM suppliers s
         LEFT JOIN inventory i ON s.supplier_id = i.supplier_id
         GROUP BY s.supplier_id,s.name
-        ORDER BY total_Inventory_Value DESC`;
+        ORDER BY total_Inventory_Value ASC`;
         res.status(200).json(inventory);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -130,8 +130,8 @@ const updateProduct = async (req,res) => {
     try {
         const { id } = req.params;
         const { product_name, image_url, category, supplier_id, quantity, price } = req.body;
-        const product = await sql`UPDATE inventory SET product_name = ${product_name}, image_url = ${image_url}, category = ${category}, supplier_id = ${supplier_id}, quantity = ${quantity}, price = ${price} WHERE id = ${id}`;
-        res.status(200).json({ message: "Product updated successfully" });
+        const product = await sql`UPDATE inventory SET product_name = ${product_name}, image_url = ${image_url}, category = ${category}, supplier_id = ${supplier_id}, quantity = ${quantity}, price = ${price} WHERE id = ${id} RETURNING *`;
+        res.status(200).json(product[0]);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

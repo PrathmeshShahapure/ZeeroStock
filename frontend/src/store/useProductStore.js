@@ -9,14 +9,14 @@ export const useProductStore = create((set)=>({
     products: [],
     isLoading: false,
     error: null,
-    productById: [],
+    productById:null,
 
-    fetchProducts: async (params={ }) =>{
+    fetchProducts: async (params={ }, force = false) =>{
 
     
 
       const currentParams = JSON.stringify(params);
-      if(currentParams === lastparams){
+      if(!force && currentParams === lastparams){
         return;
       }
       lastparams = currentParams;
@@ -48,6 +48,7 @@ export const useProductStore = create((set)=>({
         const response = await axios.get(`${BaseUrl}/api/inventory/${id}`)
         set({productById: response.data[0]})
         console.log(response.data);
+        return response.data;
       } catch (error) {
         set({error: error.response?.data?.message || error.message, isLoading: false})
       }
@@ -60,6 +61,9 @@ export const useProductStore = create((set)=>({
         try {
           set({ isLoading: true, error: null })
           const res = await axios.post(`${BaseUrl}${url}`, data)
+          set((state) => ({
+            products: [...state.products, res.data],
+          }));
           return res.data
         } catch (error) {
           set({
@@ -69,5 +73,31 @@ export const useProductStore = create((set)=>({
           set({ isLoading: false })
         }
       },
-}))
-
+      deleteProductById: async (id) => {
+        try {
+          set({isLoading: true})
+          const response = await axios.delete(`${BaseUrl}/api/inventory/${id}`)
+          set({ isLoading: false, }); 
+          set((state) => ({
+            products: state.products.filter(p => p.id !== Number(id))
+          }));
+        return response.data;
+      } catch (error) {
+        set({ error: error.response?.data?.message || error.message, isLoading: false });
+        return null;
+      }
+    },
+    updateProductById: async (id, data) => {
+      try {
+        set({isLoading: true})
+        const response = await axios.put(`${BaseUrl}/api/inventory/${id}`, data)
+        set({productById: response.data[0], isLoading: false})
+        console.log(response.data);
+        return response.data;
+      } catch (error) {
+        set({error: error.response?.data?.message || error.message, isLoading: false})
+        return null;
+      }
+    }
+  })
+);
