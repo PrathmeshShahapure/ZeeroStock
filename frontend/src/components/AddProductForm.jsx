@@ -2,9 +2,11 @@ import React from 'react'
 import { useState } from 'react'
 import { useProductStore } from '../store/useProductStore'
 import { toast } from 'react-hot-toast'
+import { useInventoryStore } from '../store/useInventoryStore'
 
 const AddProductForm = () => {
   const postData = useProductStore((state) => state.postData);
+  const fetchInventory = useInventoryStore((state) => state.fetchInventory);
   const [formData, setFormData] = useState({
     productName: '',
     imageUrl: '',
@@ -26,6 +28,7 @@ const AddProductForm = () => {
     }
     console.log(data);
     const response = await postData('/api/inventory/create-product', data);
+     await fetchInventory();
     console.log(response);
     if(response){
       toast.success("Product added successfully");

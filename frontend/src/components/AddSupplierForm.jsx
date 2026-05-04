@@ -1,10 +1,12 @@
 import React from 'react'
 import { useState } from 'react'
 import { useProductStore } from '../store/useProductStore'
+import { useInventoryStore } from '../store/useInventoryStore'
 import { toast } from 'react-hot-toast'
 
 const AddSupplierForm = () => {
   const postData = useProductStore((state) => state.postData);
+  const fetchInventory = useInventoryStore((state) => state.fetchInventory);
   const [formData, setFormData] = useState({
     name: '',
     city: '',
@@ -18,6 +20,7 @@ const AddSupplierForm = () => {
     }
     console.log(data);
     const response = await postData('/api/inventory/create-supplier', data);
+    await fetchInventory();
     console.log(response);
     if(response){
         const supplierId = response[0]?.supplier_id; 

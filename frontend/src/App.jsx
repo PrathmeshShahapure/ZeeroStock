@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage'
 import InventoryPage from './pages/InventoryPage'
 import Navbar from './components/Navbar'
 import ProductPage from './pages/ProductPage'
+import EditProductPage from './pages/EditProductPage'
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/inventory" element={<InventoryPage />} />
       <Route path="/product/:id" element={<ProductPage />} />
+      <Route path="/edit-product/:id" element={<EditProductPage />} />
     </Routes>
     </>
   )
